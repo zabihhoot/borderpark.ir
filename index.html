@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4b4b4b">
+  <title>استعلام نوبت</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">استعلام نوبت</h1>
+    <a href="#" class="home" aria-label="صفحه جستجو">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    </a>
+  </header>
+
+  <main>
+    <form id="search">
+      <label class="box serial">
+        <span class="label">سریال نوبت</span>
+        <input id="serial" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="شماره قبض را وارد کنید">
+      </label>
+      <button type="submit">استعلام</button>
+      <a class="button secondary" href="#/new">ثبت نوبت جدید</a>
+      <p id="message" role="alert"></p>
+    </form>
+    <form id="register" novalidate hidden>
+      <div id="fields"></div>
+      <button type="submit" id="save">ثبت نوبت</button>
+      <p id="register-message" role="alert"></p>
+    </form>
+    <p id="shared-note" hidden>این اطلاعات از QR خوانده شده و کاربر آن را ثبت کرده است؛ استعلام رسمی نیست.</p>
+    <section id="result" aria-label="نتیجه استعلام" hidden></section>
+    <section id="qr" aria-label="کد QR" hidden>
+      <button type="button" id="qr-make">ساخت QR کد</button>
+      <div id="qr-output" hidden>
+        <canvas id="qr-canvas" role="img" aria-label="QR کد این نوبت"></canvas>
+        <a class="button secondary" id="qr-download">دانلود تصویر QR</a>
+      </div>
+      <p id="qr-message" role="alert"></p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
