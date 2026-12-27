@@ -1,0 +1,130 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url("fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: Vazirmatn;
+  src: url("fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 9px 5px;
+  background: #4b4b4b;
+  color: #212529;
+  font-family: Vazirmatn, Tahoma, sans-serif;
+}
+html { background: #4b4b4b; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  padding: 8px 13px 0;
+  color: #fff;
+}
+h1 { font-size: 18px; font-weight: 400; }
+.home { display: flex; color: inherit; }
+.home svg { width: 24px; height: 24px; fill: currentColor; }
+
+main {
+  min-height: calc(100vh - 70px);
+  padding: 32px 29px 42px;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.box {
+  display: block;
+  min-height: 48px;
+  margin-bottom: 14.5px;
+  padding: 3px 4px 3px 8px;
+  border: 1px solid #d3d3d5;
+  border-radius: 8px;
+}
+.label { display: block; font-size: 12px; line-height: 19px; }
+.value { display: block; padding-right: 11px; font-size: 14.5px; font-weight: 700; line-height: 20px; }
+
+.serial {
+  min-height: 59px;
+  padding: 6px 7px;
+  border-color: #111;
+  border-radius: 11px;
+}
+.serial .value, .box.serial input {
+  padding-right: 4px;
+  color: #008000;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.box input {
+  display: block;
+  width: 100%;
+  padding: 0 11px 0 0;
+  color: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: inherit;
+  text-align: right;
+}
+.serial input { text-transform: uppercase; }
+.box input::placeholder { color: #767676; font-size: 13px; font-weight: 400; }
+.box:focus-within { box-shadow: 0 0 0 2px #00800040; }
+
+button, .button {
+  display: block;
+  width: 100%;
+  height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: #4b4b4b;
+  color: #fff;
+  font: 700 15px Vazirmatn, Tahoma, sans-serif;
+  cursor: pointer;
+}
+button:hover { background: #333; }
+.button.secondary {
+  margin-top: 10px;
+  border: 1px solid #4b4b4b;
+  background: #fff;
+  color: #4b4b4b;
+  line-height: 44px;
+  text-align: center;
+  text-decoration: none;
+}
+.button.secondary:hover { background: #f2f2f2; }
+button:focus-visible, .button:focus-visible, .home:focus-visible { outline: 2px solid #008000; outline-offset: 2px; }
+#message, #register-message { min-height: 24px; margin-top: 14px; color: #b00020; font-size: 13px; text-align: center; }
+#qr { margin-top: 24px; }
+#qr-canvas { display: block; width: min(100%, 340px); margin: 16px auto; image-rendering: pixelated; }
+#qr-message { margin-top: 14px; color: #b00020; font-size: 13px; text-align: center; }
+#shared-note { margin-bottom: 16px; padding: 8px 12px; border-radius: 8px; background: #fff4d6; color: #5c4300; font-size: 13px; line-height: 22px; }
+#message.success { color: #008000; }
+
+
+/* ابعاد دسکتاپ: کادر سفید 953 پیکسل */
+@media (min-width: 768px) {
+  body { max-width: 971px; padding-bottom: 24px; }
+  main { min-height: calc(100vh - 89px); padding: 36px 32px 32px; }
+
+  .box { min-height: 53.5px; margin-bottom: 16px; padding-right: 4px; }
+  .label { font-size: 13px; line-height: 20px; }
+  .value, .box input { padding-right: 12px; font-size: 16px; line-height: 22px; }
+
+  .box.serial { min-height: 66px; padding: 7px 8px; border-radius: 12px; }
+  .serial .value, .box.serial input { padding-right: 5px; font-size: 19px; line-height: 26px; }
+}
